@@ -20,8 +20,11 @@ def category_list(request):
 
 
     elif request.method == 'POST':
-
-        serializer = CategorySerializer(data=request.data)
+        data = request.data
+        serializer = CategorySerializer(
+            data=data,
+            many=isinstance(data, list)
+        )
 
         if serializer.is_valid():
 
