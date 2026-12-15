@@ -26,11 +26,12 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 
 
 DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
-
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "https://needcirclefront.onrender.com",
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    '.onrender.com',
 ]
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -153,5 +154,5 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
-    "http://127.0.0.1:5173",
+    "https://needcirclefront.onrender.com",
 ]
