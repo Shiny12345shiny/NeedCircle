@@ -19,7 +19,7 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path,include
 from rest_framework_simplejwt.views import TokenRefreshView
-from config.admin_setup import create_admin
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/accounts/', include('accounts.urls')),
@@ -33,7 +33,7 @@ urlpatterns = [
     path('api/needrequests/', include('needrequests.urls')),
     path('api/reviews/', include('reviews.urls')),
     path('api/notifications/', include('notifications.urls')),
-    path('temporary-admin-setup/', create_admin),
+
 ]
 if settings.DEBUG:
     urlpatterns += static(
