@@ -36,7 +36,7 @@ def create_admin(request):
 
     if not username or not email or not password:
         return JsonResponse(
-            {"error": "Username, email and password are required"},
+            {"error": "All fields are required"},
             status=400
         )
 
@@ -48,25 +48,19 @@ def create_admin(request):
 
     User = get_user_model()
 
-    user, created = User.objects.get_or_create(
-        username=username,
-        defaults={
-            "email": email,
-            "is_staff": True,
-            "is_superuser": True,
-            "is_active": True,
-        }
-    )
+    if User.objects.filter(username=username).exists():
+        return JsonResponse(
+            {"error": "Username already exists. Choose another username."},
+            status=409
+        )
 
-    user.email = email
-    user.is_staff = True
-    user.is_superuser = True
-    user.is_active = True
-    user.set_password(password)
-    user.save()
+    user = User.objects.create_superuser(
+        username=username,
+        email=email,
+        password=password
+    )
 
     return JsonResponse({
         "message": "Admin account created successfully",
-        "username": user.username,
-        "created": created
+        "username": user.username
     })
