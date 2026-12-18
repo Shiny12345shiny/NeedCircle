@@ -59,7 +59,10 @@ class DisputeSerializer(serializers.ModelSerializer):
     )
 
     # Display all evidence images related to this dispute
-    evidence = EvidenceSerializer(many=True, read_only=True)
+   evidence = serializers.PrimaryKeyRelatedField(
+    many=True,
+    read_only=True
+)
 
     class Meta:
         model = Dispute
