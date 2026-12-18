@@ -1,16 +1,50 @@
 from rest_framework import serializers
 from .models import Dispute, Evidence, Appeal, DisputeHistory
 
+
 class EvidenceSerializer(serializers.ModelSerializer):
     uploaded_by_name = serializers.CharField(
         source='uploaded_by.username',
         read_only=True
     )
 
+    image = serializers.SerializerMethodField()
+    image_upload = serializers.ImageField(write_only=True)
+
     class Meta:
         model = Evidence
         fields = '__all__'
         read_only_fields = ['uploaded_by', 'created_at']
+
+    def to_internal_value(self, data):
+        data = data.copy()
+        data['image_upload'] = data.get('image')
+        data.pop('image', None)
+        return super().to_internal_value(data)
+
+    def create(self, validated_data):
+        from .supabase_storage import upload_image_to_supabase
+
+        uploaded_image = validated_data.pop('image_upload')
+        file_path = upload_image_to_supabase(uploaded_image)
+
+        return Evidence.objects.create(
+            image=file_path,
+            **validated_data
+        )
+
+    def get_image(self, obj):
+        from .supabase_storage import get_supabase_image_url
+
+        if not obj.image:
+            return None
+
+        image_path = str(obj.image)
+
+        if image_path.startswith('http'):
+            return image_path
+
+        return get_supabase_image_url(image_path)
 
 
 class DisputeSerializer(serializers.ModelSerializer):
